@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Color Prediction Game</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #111;
+      color: white;
+    }
+    input {
+      padding: 10px;
+      margin: 5px;
+      border-radius: 5px;
+      border: none;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+    }
+    .red { background: red; }
+    .green { background: green; }
+    .violet { background: purple; }
+  </style>
+</head>
+
+<body>
+
+<div id="auth">
+  <h2>Login / Register</h2>
+  <input id="username" placeholder="Enter Username"><br>
+  <button onclick="login()">Login</button>
+</div>
+
+<div id="game" style="display:none;">
+  <h2>Welcome <span id="user"></span></h2>
+  <button onclick="logout()">Logout</button>
+
+  <h1>Color Prediction Game</h1>
+  <div id="timer">30</div>
+
+  <button class="red" onclick="choose('Red')">Red</button>
+  <button class="green" onclick="choose('Green')">Green</button>
+  <button class="violet" onclick="choose('Violet')">Violet</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+let timer = 30;
+let userChoice = "";
+let colors = ["Red", "Green", "Violet"];
+
+// LOGIN
+function login() {
+  let name = document.getElementById("username").value;
+  if (name == "") {
+    alert("Enter name");
+    return;
+  }
+  localStorage.setItem("user", name);
+  showGame();
+}
+
+// SHOW GAME
+function showGame() {
+  let name = localStorage.getItem("user");
+  if (name) {
+    document.getElementById("auth").style.display = "none";
+    document.getElementById("game").style.display = "block";
+    document.getElementById("user").innerText = name;
+    startTimer();
+  }
+}
+
+// LOGOUT
+function logout() {
+  localStorage.removeItem("user");
+  location.reload();
+}
+
+// GAME
+function choose(color) {
+  userChoice = color;
+}
+
+function startTimer() {
+  let countdown = setInterval(() => {
+    timer--;
+    document.getElementById("timer").innerText = timer;
+
+    if (timer == 0) {
+      clearInterval(countdown);
+      showResult();
+      timer = 30;
+      startTimer();
+    }
+  }, 1000);
+}
+
+function showResult() {
+  let result = colors[Math.floor(Math.random() * colors.length)];
+
+  if (userChoice == result) {
+    document.getElementById("result").innerText = "You Win! Result: " + result;
+  } else {
+    document.getElementById("result").innerText = "You Lose! Result: " + result;
+  }
+
+  userChoice = "";
+}
+
+// AUTO LOGIN
+showGame();
+</script>
+
+</body>
+</html>
